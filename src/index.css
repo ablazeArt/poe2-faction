@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #080706;
+  --bg-stone: #12100e;
+  --bg-stone-elevated: #1a1612;
+  --border-bronze: #4a3c2d;
+  --border-interactive: #735f46;
+  --gold-primary: #c9a563;
+  --gold-bright: #e6c88a;
+  --text-bone: #ece3d5;
+  --text-ash: #bdb09d;
+  --text-muted: #a69884;
+
+  scrollbar-color: #735f46 #12100e;
+  accent-color: #c9a563;
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+::selection {
+  background-color: rgba(201, 165, 99, 0.3);
+  color: #fff8eb;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
+  font-family: "IBM Plex Sans Thai", "Crimson Pro", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(226, 184, 108, 0.16), transparent 62%),
+    radial-gradient(ellipse 55% 28% at 50% 100%, rgba(196, 146, 76, 0.11), transparent 66%),
+    radial-gradient(circle at center, transparent 48%, rgba(3, 2, 1, 0.78) 100%);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Cinzel", "Noto Serif Thai", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: "Crimson Pro", "IBM Plex Sans Thai", Georgia, serif;
+}
+
+/* High-contrast keyboard focus ring (12.45:1 on obsidian) */
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+/* Chamfered PoE2 Portrait Bevel */
+.poe-portrait-frame {
+  --chamfer-p: 10px;
+  position: relative;
+  padding: 1.5px;
+  clip-path: polygon(
+    var(--chamfer-p) 0,
+    calc(100% - var(--chamfer-p)) 0,
+    100% var(--chamfer-p),
+    100% calc(100% - var(--chamfer-p)),
+    calc(100% - var(--chamfer-p)) 100%,
+    var(--chamfer-p) 100%,
+    0 calc(100% - var(--chamfer-p)),
+    0 var(--chamfer-p)
+  );
+}
+
+.poe-portrait-inner {
+  --chamfer-pi: 9px;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0b0907;
+  clip-path: polygon(
+    var(--chamfer-pi) 0,
+    calc(100% - var(--chamfer-pi)) 0,
+    100% var(--chamfer-pi),
+    100% calc(100% - var(--chamfer-pi)),
+    calc(100% - var(--chamfer-pi)) 100%,
+    var(--chamfer-pi) 100%,
+    0 calc(100% - var(--chamfer-pi)),
+    0 var(--chamfer-pi)
+  );
+}
+
+/* Chamfered Secondary Ledger / Rival Plaque */
+.poe-plaque-muted {
+  --chamfer-m: 10px;
+  position: relative;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(218, 190, 138, 0.5) 0%,
+    rgba(110, 89, 62, 0.38) 42%,
+    rgba(74, 59, 42, 0.34) 100%
+  );
+  clip-path: polygon(
+    var(--chamfer-m) 0,
+    calc(100% - var(--chamfer-m)) 0,
+    100% var(--chamfer-m),
+    100% calc(100% - var(--chamfer-m)),
+    calc(100% - var(--chamfer-m)) 100%,
+    var(--chamfer-m) 100%,
+    0 calc(100% - var(--chamfer-m)),
+    0 var(--chamfer-m)
+  );
+}
+
+.poe-plaque-muted-inner {
+  --chamfer-mi: 9px;
+  position: relative;
+  height: 100%;
+  background: linear-gradient(180deg, #14110d 0%, #0c0a08 100%);
+  clip-path: polygon(
+    var(--chamfer-mi) 0,
+    calc(100% - var(--chamfer-mi)) 0,
+    100% var(--chamfer-mi),
+    100% calc(100% - var(--chamfer-mi)),
+    calc(100% - var(--chamfer-mi)) 100%,
+    var(--chamfer-mi) 100%,
+    0 calc(100% - var(--chamfer-mi)),
+    0 var(--chamfer-mi)
+  );
+}
+
+/* Chamfered Action Buttons */
+.poe-action-chamfer {
+  --chamfer-b: 8px;
+  position: relative;
+  padding: 1px;
+  clip-path: polygon(
+    var(--chamfer-b) 0,
+    calc(100% - var(--chamfer-b)) 0,
+    100% var(--chamfer-b),
+    100% calc(100% - var(--chamfer-b)),
+    calc(100% - var(--chamfer-b)) 100%,
+    var(--chamfer-b) 100%,
+    0 calc(100% - var(--chamfer-b)),
+    0 var(--chamfer-b)
+  );
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.poe-action-chamfer-inner {
+  --chamfer-bi: 7px;
+  display: inline-flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.5rem;
+  clip-path: polygon(
+    var(--chamfer-bi) 0,
+    calc(100% - var(--chamfer-bi)) 0,
+    100% var(--chamfer-bi),
+    100% calc(100% - var(--chamfer-bi)),
+    calc(100% - var(--chamfer-bi)) 100%,
+    var(--chamfer-bi) 100%,
+    0 calc(100% - var(--chamfer-bi)),
+    0 var(--chamfer-bi)
+  );
+}
+
+.poe-action-chamfer:active {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) {
+  .poe-action-chamfer:hover {
+    filter: brightness(1.14);
+  }
+}
+
+/* Chamfered PoE2 Question & Verdict Dossier Plaque (smaller bevel on phones, wider on tablet+) */
+.poe-question-frame {
+  --chamfer-q: 10px;
+  position: relative;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(246, 224, 174, 0.92) 0%,
+    rgba(166, 134, 82, 0.55) 26%,
+    rgba(92, 74, 52, 0.45) 68%,
+    rgba(196, 160, 102, 0.65) 100%
+  );
+  clip-path: polygon(
+    var(--chamfer-q) 0,
+    calc(100% - var(--chamfer-q)) 0,
+    100% var(--chamfer-q),
+    100% calc(100% - var(--chamfer-q)),
+    calc(100% - var(--chamfer-q)) 100%,
+    var(--chamfer-q) 100%,
+    0 calc(100% - var(--chamfer-q)),
+    0 var(--chamfer-q)
+  );
+}
+
+.poe-question-inner {
+  --chamfer-qi: 9px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 55% 70% at 10% 0%, rgba(212, 168, 92, 0.12), transparent 60%),
+    linear-gradient(180deg, #16120e 0%, #0d0b09 100%);
+  clip-path: polygon(
+    var(--chamfer-qi) 0,
+    calc(100% - var(--chamfer-qi)) 0,
+    100% var(--chamfer-qi),
+    100% calc(100% - var(--chamfer-qi)),
+    calc(100% - var(--chamfer-qi)) 100%,
+    var(--chamfer-qi) 100%,
+    0 calc(100% - var(--chamfer-qi)),
+    0 var(--chamfer-qi)
+  );
+}
+
+/* Chamfered Octagonal Choice Plaque */
+.poe-choice-plaque {
+  --chamfer-c: 11px;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 1px;
+  text-align: left;
+  background: linear-gradient(
+    135deg,
+    rgba(218, 190, 138, 0.55) 0%,
+    rgba(122, 98, 66, 0.42) 38%,
+    rgba(88, 71, 50, 0.36) 75%,
+    rgba(176, 146, 98, 0.5) 100%
+  );
+  clip-path: polygon(
+    var(--chamfer-c) 0,
+    calc(100% - var(--chamfer-c)) 0,
+    100% var(--chamfer-c),
+    100% calc(100% - var(--chamfer-c)),
+    calc(100% - var(--chamfer-c)) 100%,
+    var(--chamfer-c) 100%,
+    0 calc(100% - var(--chamfer-c)),
+    0 var(--chamfer-c)
+  );
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease,
+    background 220ms ease;
+}
+
+.poe-choice-plaque-inner {
+  --chamfer-ci: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 68px;
+  padding: 0.875rem 0.95rem;
+  background: linear-gradient(180deg, #17130f 0%, #0e0c0a 100%);
+  clip-path: polygon(
+    var(--chamfer-ci) 0,
+    calc(100% - var(--chamfer-ci)) 0,
+    100% var(--chamfer-ci),
+    100% calc(100% - var(--chamfer-ci)),
+    calc(100% - var(--chamfer-ci)) 100%,
+    var(--chamfer-ci) 100%,
+    0 calc(100% - var(--chamfer-ci)),
+    0 var(--chamfer-ci)
+  );
+  transition: background 220ms ease;
+}
+
+@media (min-width: 640px) {
+  .poe-question-frame {
+    --chamfer-q: 14px;
+  }
+  .poe-question-inner {
+    --chamfer-qi: 13px;
+  }
+  .poe-plaque-muted {
+    --chamfer-m: 13px;
+  }
+  .poe-plaque-muted-inner {
+    --chamfer-mi: 12px;
+  }
+  .poe-portrait-frame {
+    --chamfer-p: 12px;
+  }
+  .poe-portrait-inner {
+    --chamfer-pi: 11px;
+  }
+  .poe-choice-plaque {
+    --chamfer-c: 16px;
+  }
+  .poe-choice-plaque-inner {
+    --chamfer-ci: 15px;
+    align-items: center;
+    gap: 1rem;
+    min-height: 76px;
+    padding: 1.15rem 1.5rem;
+  }
+}
+
+@media (hover: hover) {
+  .poe-choice-plaque:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 232, 178, 0.96) 0%,
+      rgba(212, 168, 92, 0.72) 28%,
+      rgba(138, 108, 64, 0.48) 72%,
+      rgba(235, 200, 134, 0.8) 100%
+    );
+  }
+
+  .poe-choice-plaque:hover .poe-choice-plaque-inner {
+    background:
+      radial-gradient(ellipse 42% 85% at 0% 50%, rgba(224, 174, 88, 0.16), transparent 65%),
+      linear-gradient(180deg, #211a13 0%, #14100c 100%);
+  }
+
+  .poe-choice-plaque:hover .poe-medallion {
+    border-color: rgba(245, 217, 152, 0.95);
+    box-shadow:
+      inset 0 0 0 3px #19130d,
+      inset 0 0 0 4px rgba(245, 217, 152, 0.55),
+      0 0 18px -4px rgba(224, 174, 88, 0.45);
+  }
+}
+
+.poe-choice-plaque:focus-visible,
+.poe-choice-plaque:active,
+.poe-choice-plaque[data-selected="true"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 232, 178, 0.96) 0%,
+    rgba(212, 168, 92, 0.72) 28%,
+    rgba(138, 108, 64, 0.48) 72%,
+    rgba(235, 200, 134, 0.8) 100%
+  );
+}
+
+.poe-choice-plaque:focus-visible .poe-choice-plaque-inner,
+.poe-choice-plaque:active .poe-choice-plaque-inner,
+.poe-choice-plaque[data-selected="true"] .poe-choice-plaque-inner {
+  background:
+    radial-gradient(ellipse 42% 85% at 0% 50%, rgba(224, 174, 88, 0.16), transparent 65%),
+    linear-gradient(180deg, #211a13 0%, #14100c 100%);
+}
+
+.poe-choice-plaque:active {
+  transform: translateY(1px);
+}
+
+/* Compass-tick circular Roman numeral medallion */
+.poe-medallion {
+  position: relative;
+  display: flex;
+  height: 38px;
+  width: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 164, 108, 0.5);
+  background: radial-gradient(circle at center, #201912 0%, #110e0b 100%);
+  box-shadow: inset 0 0 0 3px #110e0b, inset 0 0 0 4px rgba(196, 164, 108, 0.25);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+@media (min-width: 640px) {
+  .poe-medallion {
+    height: 44px;
+    width: 44px;
+  }
+}
+
+.poe-choice-plaque:focus-visible .poe-medallion,
+.poe-choice-plaque:active .poe-medallion,
+.poe-choice-plaque[data-selected="true"] .poe-medallion {
+  border-color: rgba(245, 217, 152, 0.95);
+  box-shadow:
+    inset 0 0 0 3px #19130d,
+    inset 0 0 0 4px rgba(245, 217, 152, 0.55),
+    0 0 18px -4px rgba(224, 174, 88, 0.45);
+}
+
+/* Progress bar celestial star tip */
+.poe-progress-spark {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%) rotate(45deg);
+  background: radial-gradient(circle, #fff8e2 0%, #e6c072 48%, transparent 74%);
+  box-shadow: 0 0 12px 2px rgba(242, 206, 128, 0.7);
+}
+
+/* Primary forged-gold CTA */
+.poe-btn-primary {
+  background: linear-gradient(180deg, #4b3820 0%, #312414 100%);
+  border: 1px solid #b59254;
+  color: #f6e7c8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 234, 186, 0.25),
+    0 12px 26px -12px rgba(0, 0, 0, 0.85);
+  transition:
+    filter 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .poe-btn-primary:hover {
+    border-color: #e6c88a;
+    filter: brightness(1.12);
+  }
+}
+
+.poe-btn-primary:active {
+  transform: translateY(1px);
+  filter: brightness(1.02);
+}
+
+.poe-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 110, 66, 0.45) 20%,
+    rgba(230, 200, 138, 0.72) 50%,
+    rgba(139, 110, 66, 0.45) 80%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInSmooth {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOutSmooth {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .animate-enter {
+    animation: fadeSlideUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fadeInSmooth 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity;
+  }
+
+  .animate-fade-out {
+    animation: fadeOutSmooth 220ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    will-change: opacity;
+  }
+
+  .poe-stage-transition {
+    transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .poe-stage-exiting {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poe-choice-plaque,
+  .poe-choice-plaque-inner,
+  .poe-medallion,
+  .poe-btn-primary,
+  .poe-action-chamfer,
+  .poe-stage-transition {
+    transition: none;
+    transform: none;
+  }
+}
